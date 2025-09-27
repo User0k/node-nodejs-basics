@@ -2,12 +2,12 @@ import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs/promises";
 
-const rename = async () => {
-  const __filename = fileURLToPath(import.meta.url);
-  const __dirname = path.dirname(__filename);
-  const wrongFilePath = path.join(__dirname, "files", "wrongFilename.txt");
-  const correctFilePath = path.join(__dirname, "files", "properFilename.md");
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const wrongFilePath = path.join(__dirname, "files", "wrongFilename.txt");
+const correctFilePath = path.join(__dirname, "files", "properFilename.md");
 
+const rename = async () => {
   try {
     await fs.access(wrongFilePath);
   } catch (error) {

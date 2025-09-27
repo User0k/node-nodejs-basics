@@ -2,12 +2,12 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { cp, access } from "fs/promises";
 
-const copy = async () => {
-  const __filename = fileURLToPath(import.meta.url);
-  const __dirname = path.dirname(__filename);
-  const dirToCopy = path.join(__dirname, "files");
-  const destPath = path.join(__dirname, "files_copy");
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const dirToCopy = path.join(__dirname, "files");
+const destPath = path.join(__dirname, "files_copy");
 
+const copy = async () => {
   try {
     await access(dirToCopy);
   } catch (error) {

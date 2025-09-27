@@ -2,10 +2,10 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { unlink } from "fs/promises";
 
-const remove = async () => {
-  const __filename = fileURLToPath(import.meta.url);
-  const __dirname = path.dirname(__filename);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
+const remove = async () => {
   try {
     await unlink(path.join(__dirname, "files", "fileToRemove.txt"));
   } catch (error) {
