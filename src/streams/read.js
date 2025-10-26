@@ -7,7 +7,15 @@ const __dirname = path.dirname(__filename);
 const fileToRead = path.join(__dirname, "files", "fileToRead.txt");
 
 const read = async () => {
-  createReadStream(fileToRead).pipe(process.stdout);
+  const stream = createReadStream(fileToRead);
+
+  stream.on("data", (chunk) => {
+    process.stdout.write(chunk);
+  });
+
+  stream.on("end", () => {
+    process.stdout.write("\n");
+  });
 };
 
 await read();
