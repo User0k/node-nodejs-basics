@@ -1,5 +1,21 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import { access, writeFile } from "fs/promises";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const filePath = path.join(__dirname, "files", "fresh.txt");
+
 const create = async () => {
-  // Write your code here
+  try {
+    await access(filePath);
+    throw new Error("FS operation failed");
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      throw error;
+    }
+    await writeFile(filePath, "I am fresh and young");
+  }
 };
 
 await create();
